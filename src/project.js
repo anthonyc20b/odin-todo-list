@@ -1,3 +1,5 @@
+const myProjects = [];
+
 class NewProject {
     constructor(name){
         this.name = name;
@@ -6,4 +8,10 @@ class NewProject {
     };
 };
 
+function defaultProject(){
+    const defaultInbox = new NewProject("Inbox");
+    myProjects.push(defaultInbox);
+}
+
 export {NewProject};
+export {defaultProject};
