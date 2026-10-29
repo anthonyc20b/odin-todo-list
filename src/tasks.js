@@ -8,3 +8,5 @@ class NewTask {
         this.id = crypto.randomUUID();
     }
 }
+
+export {NewTask};

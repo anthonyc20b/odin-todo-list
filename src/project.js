@@ -5,3 +5,5 @@ class NewProject {
         this.id = crypto.randomUUID();
     };
 };
+
+export {NewProject};
