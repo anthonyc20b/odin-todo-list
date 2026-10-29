@@ -13,8 +13,5 @@ function defaultProject(){
     myProjects.push(defaultInbox);
 }
 
-export {NewProject};
-export {defaultProject};
-
-// Exported to display.js to render projects in sidebar
-export {myProjects}; 
+// myProjects to display.js to render projects in sidebar, defaultProject exported to index.js for home view, newProject exported to display.js for button controls
+export {NewProject, myProjects, defaultProject}; 
