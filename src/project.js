@@ -15,3 +15,6 @@ function defaultProject(){
 
 export {NewProject};
 export {defaultProject};
+
+// Exported to display.js to render projects in sidebar
+export {myProjects}; 
