@@ -10,9 +10,21 @@
         <nav id="main-section-navigation">
             <button>Add Task</button>
         </nav>
+        
         <nav id="project-section-navigation">
-            <button>Add Project</button>
+            <button id="add-project-btn">Add Project</button>
+
+            <dialog id="add-project-form">
+                <form action="" method="post" id="new-form">
+                    <label for="project">Project Name</label>
+                    <input type="text" name="project" id="project" required>
+
+                    <button type="submit" id="form-submit">Add</button>
+                    <button type="button" id="form-cancel">Cancel</button>
+                </form>
+            </dialog>
         </nav>
+
         <div id="project-section-container">
 
         </div>
