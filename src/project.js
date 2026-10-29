@@ -11,7 +11,12 @@ class NewProject {
 function defaultProject(){
     const defaultInbox = new NewProject("Inbox");
     myProjects.push(defaultInbox);
-}
+};
 
-// myProjects to display.js to render projects in sidebar, defaultProject exported to index.js for home view, newProject exported to display.js for button controls
-export {NewProject, myProjects, defaultProject}; 
+function addNewProject(newProjectName){
+    const addedProject = new NewProject(newProjectName);
+    myProjects.push(addedProject);
+};
+
+// myProjects to display.js to render projects in sidebar, defaultProject exported to index.js for home view, addNewProject exported to display.js for button controls
+export {myProjects, defaultProject, addNewProject}; 
