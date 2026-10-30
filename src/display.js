@@ -26,7 +26,7 @@ function renderProjectSection(){
 const addProjectBtn = document.getElementById("add-project-btn");
 const addProjectForm = document.getElementById("add-project-form");
 const projectCancel = document.getElementById("form-cancel");
-const modalForm = document.getElementById("new-form");
+const projectModalForm = document.getElementById("new-form");
 const addProjectSubmit = document.getElementById("form-submit")
 
 function btnModalOpen(event){
@@ -36,7 +36,7 @@ addProjectBtn.addEventListener('click', btnModalOpen);
 
 function btnModalClose(event){
     addProjectForm.close();
-    modalForm.reset();
+    projectModalForm.reset();
 }
 projectCancel.addEventListener('click', btnModalClose);
 
@@ -50,7 +50,15 @@ addProjectSubmit.addEventListener('click', (event) => {
     // Close the window, re-render the sidebar navigation, and reset the form controls.
     addProjectForm.close();
     renderProjectSection();
-    modalForm.reset();
+    projectModalForm.reset();
 });
+
+// Controls the buttons, dialog, and modal window for adding a task.
+const addTaskBtn = document.getElementById("add-task-btn");
+const addTaskForm = document.getElementById("add-task-form");
+const taskCancel = document.getElementById("task-form-cancel");
+const taskModalForm = document.getElementById("new-task-form");
+const addTaskSubmit = document.getElementById("task-form-submit");
+
 
 export {renderProjectSection};
