@@ -1,3 +1,5 @@
+import { myProjects } from "./project.js";
+
 class NewTask {
     constructor(title, description = "", dueDate = new Date(), priority = "none", project = "inbox"){
         this.title = title;
@@ -10,4 +12,10 @@ class NewTask {
     }
 }
 
-export {NewTask};
+function createNewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority){
+    const addedTask = new NewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority);
+    const defaultProject = myProjects.find(project => project.name === "Inbox");
+    defaultProject.projectTasks.push(addedTask);
+};
+
+export {createNewTask};
