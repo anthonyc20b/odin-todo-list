@@ -18,4 +18,5 @@ function createNewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPrio
     defaultProject.projectTasks.push(addedTask);
 };
 
+// Exported to display.js to handle new task add from new task button.
 export {createNewTask};
