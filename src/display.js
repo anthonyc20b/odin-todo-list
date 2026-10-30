@@ -1,4 +1,5 @@
-import {myProjects, addNewProject} from "./project.js"
+import {myProjects, addNewProject } from "./project.js"
+import { createNewTask } from "./tasks.js"
 
 // Renders the project navigation section in the sidebar UI.
 function renderProjectSection(){
@@ -60,5 +61,33 @@ const taskCancel = document.getElementById("task-form-cancel");
 const taskModalForm = document.getElementById("new-task-form");
 const addTaskSubmit = document.getElementById("task-form-submit");
 
+function taskModalOpen(event){
+    addTaskForm.showModal();
+}
+addTaskBtn.addEventListener('click', taskModalOpen);
+
+function taskModalClose(event){
+    addTaskForm.close();
+    taskModalForm.reset();
+}
+taskCancel.addEventListener('click', taskModalClose);
+
+addTaskSubmit.addEventListener('click', (event) => {
+    event.preventDefault();
+
+    const newTaskName = document.getElementById("task-name").value;
+    const newTaskDescript = document.getElementById("task-description").value;
+    const newTaskDueDate = document.getElementById("due-date").value;
+    const newTaskPriority = document.getElementById("priority").value;
+
+    // Calls function from import dependency using projects.js export.
+    // addNewProject(newProjectName); Rewriting function in tasks.js
+    createNewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority);
+
+    // Close the window, re-render the sidebar navigation, and reset the form controls.
+    addTaskForm.close();
+
+    taskModalForm.reset();
+});
 
 export {renderProjectSection};
