@@ -1,5 +1,5 @@
 // Import dependencies from projects.js and tasks.js to properly render each section and card
-import {myProjects, addNewProject, setActiveProject, activeProject } from "./project.js"
+import {myProjects, addNewProject, setActiveProject, activeProject, defaultProject } from "./project.js"
 import { createNewTask } from "./tasks.js"
 
 // Renders the project navigation section in the sidebar UI.
@@ -29,6 +29,35 @@ function renderProjectSection(){
 function renderMainContent(project){
     const mainContentContainer = document.getElementById("main-content-container");
     mainContentContainer.replaceChildren();
+    
+    // Create the dynamic header section
+    const headerSection = document.createElement("div")
+    headerSection.id = "header-section-container";
+    mainContentContainer.appendChild(headerSection);
+
+    // Create the dynamic label to show the current selected project
+    const projectNameHeader = document.createElement("p");
+    projectNameHeader.textContent = project.name;
+    headerSection.appendChild(projectNameHeader);
+
+    // Add the delete button for each project
+    const projectDeleteBtn = document.createElement("button")
+    projectDeleteBtn.textContent = "Delete Project";
+    projectDeleteBtn.classList.add("project-delete-btn");
+    projectDeleteBtn.dataset.id = project.id;
+    headerSection.appendChild(projectDeleteBtn);
+
+    // Give the project delete button some functionality
+    projectDeleteBtn.addEventListener('click', (event) => {
+            const projectId = event.target.dataset.id;
+            const projectIndex = myProjects.findIndex(task => task.id === projectId);
+            myProjects.splice(projectIndex, 1);
+            renderProjectSection();
+            
+            // Defaults to inbox after a project is deleted
+            const inboxDisplay = myProjects.find(project => project.name === "Inbox");
+            renderMainContent(inboxDisplay);
+    });
 
     for (let i = 0; i < project.projectTasks.length; i++){
         const newTaskCard = document.createElement("div");
