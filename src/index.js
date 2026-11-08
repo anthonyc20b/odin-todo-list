@@ -1,10 +1,7 @@
 // Imported styling, defaultProject view for inbox, and display control modules
 import "./styles.css"
-import { defaultProject, myProjects } from "./project.js"
+import { myProjects } from "./project.js"
 import { renderProjectSection, renderMainContent } from "./display.js"
-
-// Called on page load, creates the inbox project and adds it to the myProjects array
-defaultProject();
 
 // Called on page load, will create the project section in the side bar
 renderProjectSection();
