@@ -1,3 +1,4 @@
+// Imported styling, defaultProject view for inbox, and display control modules
 import "./styles.css"
 import { defaultProject } from "./project.js"
 import { renderProjectSection, renderMainContent } from "./display.js"
