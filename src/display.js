@@ -1,5 +1,5 @@
 // Import dependencies from projects.js and tasks.js to properly render each section and card
-import {myProjects, addNewProject } from "./project.js"
+import {myProjects, addNewProject, setActiveProject } from "./project.js"
 import { createNewTask } from "./tasks.js"
 
 // Renders the project navigation section in the sidebar UI.
@@ -18,6 +18,7 @@ function renderProjectSection(){
             const projectID = event.target.dataset.id;
             const projectSelect = myProjects.find(project => project.id === projectID);
             renderMainContent(projectSelect);
+            setActiveProject(projectSelect);
         });
 
         projectSectionContainer.appendChild(projectTab);
