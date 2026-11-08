@@ -32,7 +32,7 @@ function renderMainContent(project){
 
     for (let i = 0; i < project.projectTasks.length; i++){
         const newTaskCard = document.createElement("p");
-        newTaskCard.textContent = project.projectTasks[i].title;
+        newTaskCard.textContent = project.projectTasks[i].title + " " + project.projectTasks[i].dueDate + " " + project.projectTasks[i].priority;
         mainContentContainer.appendChild(newTaskCard);
     };
 };
