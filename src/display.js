@@ -1,5 +1,5 @@
 // Import dependencies from projects.js and tasks.js to properly render each section and card
-import {myProjects, addNewProject, setActiveProject } from "./project.js"
+import {myProjects, addNewProject, setActiveProject, activeProject } from "./project.js"
 import { createNewTask } from "./tasks.js"
 
 // Renders the project navigation section in the sidebar UI.
@@ -115,8 +115,7 @@ addTaskSubmit.addEventListener('click', (event) => {
     // Close the window, re-render the sidebar navigation, and reset the form controls.
     addTaskForm.close();
 
-    const defaultProject = myProjects.find(project => project.name === "Inbox");
-    renderMainContent(defaultProject);
+    renderMainContent(activeProject);
 
     taskModalForm.reset();
 });
