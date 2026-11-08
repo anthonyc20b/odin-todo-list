@@ -40,24 +40,26 @@ function renderMainContent(project){
     projectNameHeader.textContent = project.name;
     headerSection.appendChild(projectNameHeader);
 
-    // Add the delete button for each project
-    const projectDeleteBtn = document.createElement("button")
-    projectDeleteBtn.textContent = "Delete Project";
-    projectDeleteBtn.classList.add("project-delete-btn");
-    projectDeleteBtn.dataset.id = project.id;
-    headerSection.appendChild(projectDeleteBtn);
+    // Add the delete button for each project, except the default inbox
+    if (project.name != "Inbox"){
+        const projectDeleteBtn = document.createElement("button")
+        projectDeleteBtn.textContent = "Delete Project";
+        projectDeleteBtn.classList.add("project-delete-btn");
+        projectDeleteBtn.dataset.id = project.id;
+        headerSection.appendChild(projectDeleteBtn);
 
-    // Give the project delete button some functionality
+            // Give the project delete button its functionality, reset other display modules, prevent deletion of inbox
     projectDeleteBtn.addEventListener('click', (event) => {
             const projectId = event.target.dataset.id;
             const projectIndex = myProjects.findIndex(task => task.id === projectId);
             myProjects.splice(projectIndex, 1);
             renderProjectSection();
-            
+
             // Defaults to inbox after a project is deleted
             const inboxDisplay = myProjects.find(project => project.name === "Inbox");
             renderMainContent(inboxDisplay);
     });
+    }
 
     for (let i = 0; i < project.projectTasks.length; i++){
         const newTaskCard = document.createElement("div");
