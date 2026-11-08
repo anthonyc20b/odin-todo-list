@@ -13,12 +13,11 @@ function renderProjectSection(){
 
         projectTab.dataset.id = myProjects[i].id;
 
-        // Adds an event listener to each button tab being created. This will link to the tab switching logic.
+        // Adds an event listener to each button tab being created. Event listener checks to see once selected then renders that projects contents
         projectTab.addEventListener('click', (event) => {
             const projectID = event.target.dataset.id;
             const projectSelect = myProjects.find(project => project.id === projectID);
             renderMainContent(projectSelect);
-            // Paused at the moment to build out task module creation so that there is data to review and test section with.
         });
 
         projectSectionContainer.appendChild(projectTab);
