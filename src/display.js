@@ -38,6 +38,16 @@ function renderMainContent(project){
         newTaskCardName.textContent = project.projectTasks[i].title;
         newTaskCardName.classList.add("new-task-card-name");
         newTaskCard.appendChild(newTaskCardName);
+
+        const newTaskCardDueDate = document.createElement("p");
+        newTaskCardDueDate.textContent = project.projectTasks[i].dueDate;
+        newTaskCardDueDate.classList.add("new-task-card-due-date");
+        newTaskCard.appendChild(newTaskCardDueDate);
+
+        const newTaskCardPriority = document.createElement("p");
+        newTaskCardPriority.textContent = project.projectTasks[i].priority;
+        newTaskCardPriority.classList.add("new-task-card-priority");
+        newTaskCard.appendChild(newTaskCardPriority);
     };
 };
 
