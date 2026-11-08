@@ -48,6 +48,23 @@ function renderMainContent(project){
         newTaskCardPriority.textContent = project.projectTasks[i].priority;
         newTaskCardPriority.classList.add("new-task-card-priority");
         newTaskCard.appendChild(newTaskCardPriority);
+
+        // Creates the delete button and adds the lgogi
+        const newTaskCardDelete = document.createElement("button");
+        newTaskCardDelete.textContent = "Delete";
+        newTaskCardDelete.classList.add("new-task-card-delete-btn");
+
+        // Stores the ID of the created task to its button 
+        newTaskCardDelete.dataset.id = project.projectTasks[i].id
+        newTaskCard.appendChild(newTaskCardDelete);
+
+        // Give the remove button functionality
+        newTaskCardDelete.addEventListener('click', (event) => {
+            const taskId = event.target.dataset.id;
+            const taskIndex = project.projectTasks.findIndex(task => task.id === taskId);
+            project.projectTasks.splice(taskIndex, 1);
+            renderMainContent(activeProject);
+        });
     };
 };
 
