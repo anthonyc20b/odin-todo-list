@@ -12,13 +12,14 @@ function defaultProject(){
     const defaultInbox = new NewProject("Inbox");
     myProjects.push(defaultInbox);
 };
+defaultProject();
 
 function addNewProject(newProjectName){
     const addedProject = new NewProject(newProjectName);
     myProjects.push(addedProject);
 };
 
-let activeProject = null;
+let activeProject = myProjects.find(project => project.name === "Inbox");
 
 function setActiveProject(project){
     activeProject = project;
