@@ -18,5 +18,11 @@ function addNewProject(newProjectName){
     myProjects.push(addedProject);
 };
 
+let activeProject = null;
+
+function setActiveProject(project){
+    activeProject = project;
+};
+
 // myProjects to display.js to render projects in sidebar, defaultProject exported to index.js for home view, addNewProject exported to display.js for button controls
-export {myProjects, defaultProject, addNewProject}; 
+export {myProjects, defaultProject, addNewProject, setActiveProject, activeProject}; 
