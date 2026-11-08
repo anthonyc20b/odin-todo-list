@@ -49,7 +49,7 @@ function renderMainContent(project){
         headerSection.appendChild(projectDeleteBtn);
 
             // Give the project delete button its functionality, reset other display modules, prevent deletion of inbox
-    projectDeleteBtn.addEventListener('click', (event) => {
+        projectDeleteBtn.addEventListener('click', (event) => {
             const projectId = event.target.dataset.id;
             const projectIndex = myProjects.findIndex(task => task.id === projectId);
             myProjects.splice(projectIndex, 1);
@@ -58,7 +58,7 @@ function renderMainContent(project){
             // Defaults to inbox after a project is deleted
             const inboxDisplay = myProjects.find(project => project.name === "Inbox");
             renderMainContent(inboxDisplay);
-    });
+        });
     }
 
     for (let i = 0; i < project.projectTasks.length; i++){
