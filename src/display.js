@@ -31,9 +31,13 @@ function renderMainContent(project){
     mainContentContainer.replaceChildren();
 
     for (let i = 0; i < project.projectTasks.length; i++){
-        const newTaskCard = document.createElement("p");
-        newTaskCard.textContent = project.projectTasks[i].title + " " + project.projectTasks[i].dueDate + " " + project.projectTasks[i].priority;
+        const newTaskCard = document.createElement("div");
         mainContentContainer.appendChild(newTaskCard);
+
+        const newTaskCardName = document.createElement("p");
+        newTaskCardName.textContent = project.projectTasks[i].title;
+        newTaskCardName.classList.add("new-task-card-name");
+        newTaskCard.appendChild(newTaskCardName);
     };
 };
 
