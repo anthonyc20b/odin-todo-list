@@ -1,3 +1,4 @@
+// Import dependencies from projects.js and tasks.js to properly render each section and card
 import {myProjects, addNewProject } from "./project.js"
 import { createNewTask } from "./tasks.js"
 
@@ -16,12 +17,25 @@ function renderProjectSection(){
         projectTab.addEventListener('click', (event) => {
             const projectID = event.target.dataset.id;
             const projectSelect = myProjects.find(project => project.id === projectID);
+            renderMainContent(projectSelect);
             // Paused at the moment to build out task module creation so that there is data to review and test section with.
         });
 
         projectSectionContainer.appendChild(projectTab);
     }
-}
+};
+
+// Renders the main content section to show all task cards.
+function renderMainContent(project){
+    const mainContentContainer = document.getElementById("main-content-container");
+    mainContentContainer.replaceChildren();
+
+    for (let i = 0; i < project.projectTasks.length; i++){
+        const newTaskCard = document.createElement("p");
+        newTaskCard.textContent = project.projectTasks[i].title;
+        mainContentContainer.appendChild(newTaskCard);
+    };
+};
 
 // Controls the buttons, dialog, and modal window for adding a project.
 const addProjectBtn = document.getElementById("add-project-btn");
@@ -87,7 +101,10 @@ addTaskSubmit.addEventListener('click', (event) => {
     // Close the window, re-render the sidebar navigation, and reset the form controls.
     addTaskForm.close();
 
+    const defaultProject = myProjects.find(project => project.name === "Inbox");
+    renderMainContent(defaultProject);
+
     taskModalForm.reset();
 });
 
-export {renderProjectSection};
+export {renderProjectSection, renderMainContent};
