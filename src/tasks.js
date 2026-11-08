@@ -1,5 +1,7 @@
+// Imported from projects.js to be able to add tasks to each project
 import { myProjects } from "./project.js";
 
+// Class constructor to create starting point for each new task
 class NewTask {
     constructor(title, description = "", dueDate = new Date(), priority = "none", project = "inbox"){
         this.title = title;
@@ -12,6 +14,7 @@ class NewTask {
     }
 }
 
+// Used to execute the class constructor and create each task then append it to the inbox by default
 function createNewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority){
     const addedTask = new NewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority);
     const defaultProject = myProjects.find(project => project.name === "Inbox");
