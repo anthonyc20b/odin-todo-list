@@ -3,7 +3,7 @@ import { activeProject, myProjects } from "./project.js";
 
 // Class constructor to create starting point for each new task
 class NewTask {
-    constructor(title, description = "", dueDate = new Date(), priority = "none", project = "inbox"){
+    constructor(title, description = "", dueDate = new Date(), priority = "none", project = "Inbox"){
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;

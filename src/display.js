@@ -25,6 +25,20 @@ function renderProjectSection(){
     }
 };
 
+// Checks if the only project is default inbox, then resets then updates the myProject's array with the most recent options. Iterates over each, and creates the option for the selection menu.
+function myProjectList(){
+    if (myProjects.length >= 1){
+        projectDropDown.replaceChildren();
+
+        for(let i = 0; i < myProjects.length; i++){
+            const newOption = document.createElement("option");
+            newOption.value = myProjects[i].name;
+            newOption.textContent = myProjects[i].name;
+            projectDropDown.appendChild(newOption);
+        }
+    }
+};
+
 // Declared in global scope so both the newTaskCard event listener and addTaskSubmit listener have access.
 let taskBeingEdited = false;
 let currentTaskId = null;
@@ -79,6 +93,11 @@ function renderMainContent(project){
         // Section for allowing the user to select a task card and pre-fill their task information to be edited.
         newTaskCard.dataset.id = project.projectTasks[i].id;
         newTaskCard.addEventListener('click', (event) => {
+
+            // Update the projects list so all projects are correct in dynamic drop down.
+            myProjectList();
+            
+            // Updates the task edit status, sets the current task id, and finds that task to match in the task array.
             taskBeingEdited = true;
             currentTaskId = event.currentTarget.dataset.id;
             const foundTask = project.projectTasks.find(task => task.id === currentTaskId);
@@ -100,6 +119,7 @@ function renderMainContent(project){
 
             const preFillProject = document.getElementById("project");
             preFillProject.value = foundTask.project;
+            console.log(foundTask.project)
         });
 
         const newTaskCardName = document.createElement("p");
@@ -178,20 +198,6 @@ const taskModalForm = document.getElementById("new-task-form");
 const addTaskSubmit = document.getElementById("task-form-submit");
 const projectDropDown = document.getElementById("project");
 
-// Checks if the only project is default inbox, then resets then updates the myProject's array with the most recent options. Iterates over each, and creates the option for the selection menu.
-function myProjectList(){
-    if (myProjects.length > 1){
-        projectDropDown.replaceChildren();
-
-        for(let i = 0; i < myProjects.length; i++){
-            const newOption = document.createElement("option");
-            newOption.value = myProjects[i].name;
-            newOption.textContent = myProjects[i].name;
-            projectDropDown.appendChild(newOption);
-        }
-    }
-};
-
 function taskModalOpen(event){
     myProjectList();
     addTaskForm.showModal();
@@ -206,7 +212,7 @@ taskCancel.addEventListener('click', taskModalClose);
 
 addTaskSubmit.addEventListener('click', (event) => {
     event.preventDefault();
-
+    
     if (taskBeingEdited === true){
         const foundTask = getActiveProject().projectTasks.find(task => task.id === currentTaskId);
 
@@ -216,12 +222,12 @@ addTaskSubmit.addEventListener('click', (event) => {
         foundTask.priority = document.getElementById("priority").value;
         foundTask.project = document.getElementById("project").value;
 
-        // Close the window, re-render the sidebar navigation, and reset the form controls.
-        addTaskForm.close();
+        // Find the index of the current task, splice it to remove it, push it into the selected new project.
+        const foundTaskIndex = getActiveProject().projectTasks.findIndex(task => task.id === currentTaskId);
+        getActiveProject().projectTasks.splice(foundTaskIndex, 1);
 
-        renderMainContent(activeProject);
-
-        taskModalForm.reset();
+        const newProjectSelection = myProjects.find(project => project.name === foundTask.project);
+        newProjectSelection.projectTasks.push(foundTask);
 
     } else if (taskBeingEdited === false){
 
@@ -235,14 +241,14 @@ addTaskSubmit.addEventListener('click', (event) => {
         const newTaskProject = myProjects.find(project => project.name === projectDropDownSelect);
 
         createNewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority, newTaskProject);
-
-        // Close the window, re-render the sidebar navigation, and reset the form controls.
-        addTaskForm.close();
-
-        renderMainContent(activeProject);
-
-        taskModalForm.reset();
     }
+    
+    // Close the window, re-render the sidebar navigation, and reset the form controls.
+    addTaskForm.close();
+    renderMainContent(activeProject);
+    taskModalForm.reset();
+    taskBeingEdited = false;
+    currentTaskId = "";
 });
 
 export {renderProjectSection, renderMainContent};
