@@ -70,8 +70,32 @@ function renderMainContent(project){
     for (let i = 0; i < project.projectTasks.length; i++){
         const newTaskCard = document.createElement("div");
         newTaskCard.classList.add("new-task-card");
-
         mainContentContainer.appendChild(newTaskCard);
+
+        // Section for allowing the user to select a task card and pre-fill their task information to be edited.
+        newTaskCard.dataset.id = project.projectTasks[i].id;
+        newTaskCard.addEventListener('click', (event) => {
+            const taskId = event.currentTarget.dataset.id;
+            const foundTask = project.projectTasks.find(task => task.id === taskId);
+
+            // Open the modal form when a task card is clicked.
+            addTaskForm.showModal();
+
+            const preFillName = document.getElementById("task-name");
+            preFillName.value = foundTask.title;
+
+            const preFillDescription = document.getElementById("task-description");
+            preFillDescription.value = foundTask.description;
+
+            const preFillDueDate = document.getElementById("due-date");
+            preFillDueDate.value = foundTask.dueDate;
+
+            const preFillPriority = document.getElementById("priority");
+            preFillPriority.value = foundTask.priority;
+
+            const preFillProject = document.getElementById("project");
+            preFillProject.value = foundTask.project;
+        });
 
         const newTaskCardName = document.createElement("p");
         newTaskCardName.textContent = project.projectTasks[i].title;
@@ -93,12 +117,15 @@ function renderMainContent(project){
         newTaskCardDelete.textContent = "Delete";
         newTaskCardDelete.classList.add("new-task-card-delete-btn");
 
-        // Stores the ID of the created task to its button 
+        // Stores the ID of the created task to its button and adds the button to the task card
         newTaskCardDelete.dataset.id = project.projectTasks[i].id
         newTaskCard.appendChild(newTaskCardDelete);
 
         // Give the remove button functionality
         newTaskCardDelete.addEventListener('click', (event) => {
+            // Stops the event listener from bubbling up to the task card itself and firing its event listener.
+            event.stopPropagation(); 
+            
             const taskId = event.target.dataset.id;
             const taskIndex = project.projectTasks.findIndex(task => task.id === taskId);
             project.projectTasks.splice(taskIndex, 1);
