@@ -70,7 +70,7 @@ function renderMainContent(project){
     for (let i = 0; i < project.projectTasks.length; i++){
         const newTaskCard = document.createElement("div");
         newTaskCard.classList.add("new-task-card");
-        
+
         mainContentContainer.appendChild(newTaskCard);
 
         const newTaskCardName = document.createElement("p");
@@ -88,7 +88,7 @@ function renderMainContent(project){
         newTaskCardPriority.classList.add("new-task-card-priority");
         newTaskCard.appendChild(newTaskCardPriority);
 
-        // Creates the delete button and adds the lgogi
+        // Creates the delete button and adds the logic
         const newTaskCardDelete = document.createElement("button");
         newTaskCardDelete.textContent = "Delete";
         newTaskCardDelete.classList.add("new-task-card-delete-btn");
