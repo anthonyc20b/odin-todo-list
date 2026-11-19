@@ -142,16 +142,32 @@ const addTaskForm = document.getElementById("add-task-form");
 const taskCancel = document.getElementById("task-form-cancel");
 const taskModalForm = document.getElementById("new-task-form");
 const addTaskSubmit = document.getElementById("task-form-submit");
+const projectDropDown = document.getElementById("project");
+
+// Checks if the only project is default inbox, then resets then updates the myProject's array with the most recent options. Iterates over each, and creates and option for the selection menu.
+function myProjectList(){
+    if (myProjects.length > 1){
+        projectDropDown.replaceChildren();
+
+        for(let i = 0; i < myProjects.length; i++){
+            const newOption = document.createElement("option");
+            newOption.value = myProjects[i].name;
+            newOption.textContent = myProjects[i].name;
+            projectDropDown.appendChild(newOption);
+        }
+    }
+};
 
 function taskModalOpen(event){
+    myProjectList();
     addTaskForm.showModal();
-}
+};
 addTaskBtn.addEventListener('click', taskModalOpen);
 
 function taskModalClose(event){
     addTaskForm.close();
     taskModalForm.reset();
-}
+};
 taskCancel.addEventListener('click', taskModalClose);
 
 addTaskSubmit.addEventListener('click', (event) => {
