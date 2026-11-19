@@ -79,7 +79,8 @@ function renderMainContent(project){
         // Section for allowing the user to select a task card and pre-fill their task information to be edited.
         newTaskCard.dataset.id = project.projectTasks[i].id;
         newTaskCard.addEventListener('click', (event) => {
-            const currentTaskId = event.currentTarget.dataset.id;
+            taskBeingEdited = true;
+            currentTaskId = event.currentTarget.dataset.id;
             const foundTask = project.projectTasks.find(task => task.id === currentTaskId);
 
             // Open the modal form when a task card is clicked.
@@ -99,8 +100,6 @@ function renderMainContent(project){
 
             const preFillProject = document.getElementById("project");
             preFillProject.value = foundTask.project;
-
-            taskBeingEdited = true;
         });
 
         const newTaskCardName = document.createElement("p");
@@ -208,23 +207,42 @@ taskCancel.addEventListener('click', taskModalClose);
 addTaskSubmit.addEventListener('click', (event) => {
     event.preventDefault();
 
-    const newTaskName = document.getElementById("task-name").value;
-    const newTaskDescript = document.getElementById("task-description").value;
-    const newTaskDueDate = document.getElementById("due-date").value;
-    const newTaskPriority = document.getElementById("priority").value;
+    if (taskBeingEdited === true){
+        const foundTask = getActiveProject().projectTasks.find(task => task.id === currentTaskId);
 
-    const projectDropDownSelect = document.getElementById("project").value;
+        foundTask.title = document.getElementById("task-name").value;
+        foundTask.description = document.getElementById("task-description").value;
+        foundTask.dueDate = document.getElementById("due-date").value;
+        foundTask.priority = document.getElementById("priority").value;
+        foundTask.project = document.getElementById("project").value;
 
-    const newTaskProject = myProjects.find(project => project.name === projectDropDownSelect);
+        // Close the window, re-render the sidebar navigation, and reset the form controls.
+        addTaskForm.close();
 
-    createNewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority, newTaskProject);
+        renderMainContent(activeProject);
 
-    // Close the window, re-render the sidebar navigation, and reset the form controls.
-    addTaskForm.close();
+        taskModalForm.reset();
 
-    renderMainContent(activeProject);
+    } else if (taskBeingEdited === false){
 
-    taskModalForm.reset();
+        const newTaskName = document.getElementById("task-name").value;
+        const newTaskDescript = document.getElementById("task-description").value;
+        const newTaskDueDate = document.getElementById("due-date").value;
+        const newTaskPriority = document.getElementById("priority").value;
+
+        const projectDropDownSelect = document.getElementById("project").value;
+
+        const newTaskProject = myProjects.find(project => project.name === projectDropDownSelect);
+
+        createNewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority, newTaskProject);
+
+        // Close the window, re-render the sidebar navigation, and reset the form controls.
+        addTaskForm.close();
+
+        renderMainContent(activeProject);
+
+        taskModalForm.reset();
+    }
 });
 
 export {renderProjectSection, renderMainContent};
