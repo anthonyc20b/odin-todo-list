@@ -15,9 +15,9 @@ class NewTask {
 }
 
 // Used to execute the class constructor and create each task then append it to the inbox by default
-function createNewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority){
+function createNewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority, newTaskProject){
     const addedTask = new NewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority);
-    activeProject.projectTasks.push(addedTask);
+    newTaskProject.projectTasks.push(addedTask);
 };
 
 // Exported to display.js to handle new task add from new task button.

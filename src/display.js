@@ -1,5 +1,5 @@
 // Import dependencies from projects.js and tasks.js to properly render each section and card
-import {myProjects, addNewProject, setActiveProject, activeProject, defaultProject } from "./project.js"
+import {myProjects, addNewProject, setActiveProject, activeProject, defaultProject, getActiveProject } from "./project.js"
 import { createNewTask } from "./tasks.js"
 
 // Renders the project navigation section in the sidebar UI.
@@ -161,10 +161,11 @@ addTaskSubmit.addEventListener('click', (event) => {
     const newTaskDescript = document.getElementById("task-description").value;
     const newTaskDueDate = document.getElementById("due-date").value;
     const newTaskPriority = document.getElementById("priority").value;
+    const newTaskProject = getActiveProject();
 
     // Calls function from import dependency using projects.js export.
     // addNewProject(newProjectName); Rewriting function in tasks.js
-    createNewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority);
+    createNewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority, newTaskProject);
 
     // Close the window, re-render the sidebar navigation, and reset the form controls.
     addTaskForm.close();
