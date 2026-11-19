@@ -144,7 +144,7 @@ const taskModalForm = document.getElementById("new-task-form");
 const addTaskSubmit = document.getElementById("task-form-submit");
 const projectDropDown = document.getElementById("project");
 
-// Checks if the only project is default inbox, then resets then updates the myProject's array with the most recent options. Iterates over each, and creates and option for the selection menu.
+// Checks if the only project is default inbox, then resets then updates the myProject's array with the most recent options. Iterates over each, and creates the option for the selection menu.
 function myProjectList(){
     if (myProjects.length > 1){
         projectDropDown.replaceChildren();
@@ -177,10 +177,11 @@ addTaskSubmit.addEventListener('click', (event) => {
     const newTaskDescript = document.getElementById("task-description").value;
     const newTaskDueDate = document.getElementById("due-date").value;
     const newTaskPriority = document.getElementById("priority").value;
-    const newTaskProject = getActiveProject();
 
-    // Calls function from import dependency using projects.js export.
-    // addNewProject(newProjectName); Rewriting function in tasks.js
+    const projectDropDownSelect = document.getElementById("project").value;
+
+    const newTaskProject = myProjects.find(project => project.name === projectDropDownSelect);
+
     createNewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority, newTaskProject);
 
     // Close the window, re-render the sidebar navigation, and reset the form controls.
