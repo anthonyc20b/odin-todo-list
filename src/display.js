@@ -69,6 +69,8 @@ function renderMainContent(project){
 
     for (let i = 0; i < project.projectTasks.length; i++){
         const newTaskCard = document.createElement("div");
+        newTaskCard.classList.add("new-task-card");
+        
         mainContentContainer.appendChild(newTaskCard);
 
         const newTaskCardName = document.createElement("p");
