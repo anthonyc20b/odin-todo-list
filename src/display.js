@@ -25,6 +25,10 @@ function renderProjectSection(){
     }
 };
 
+// Declared in global scope so both the newTaskCard event listener and addTaskSubmit listener have access.
+let taskBeingEdited = false;
+let currentTaskId = null;
+
 // Renders the main content section to show all task cards.
 function renderMainContent(project){
     const mainContentContainer = document.getElementById("main-content-container");
@@ -75,8 +79,8 @@ function renderMainContent(project){
         // Section for allowing the user to select a task card and pre-fill their task information to be edited.
         newTaskCard.dataset.id = project.projectTasks[i].id;
         newTaskCard.addEventListener('click', (event) => {
-            const taskId = event.currentTarget.dataset.id;
-            const foundTask = project.projectTasks.find(task => task.id === taskId);
+            const currentTaskId = event.currentTarget.dataset.id;
+            const foundTask = project.projectTasks.find(task => task.id === currentTaskId);
 
             // Open the modal form when a task card is clicked.
             addTaskForm.showModal();
@@ -95,6 +99,8 @@ function renderMainContent(project){
 
             const preFillProject = document.getElementById("project");
             preFillProject.value = foundTask.project;
+
+            taskBeingEdited = true;
         });
 
         const newTaskCardName = document.createElement("p");
