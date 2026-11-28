@@ -1,6 +1,7 @@
-// Import dependencies from projects.js and tasks.js to properly render each section and card
+// Import dependencies from projects.js and tasks.js to properly render each section and card. From storage.js to hold and call data saves.
 import {myProjects, addNewProject, setActiveProject, activeProject, defaultProject, getActiveProject } from "./project.js"
 import { createNewTask } from "./tasks.js"
+import { newProjectSave } from "./storage.js"
 
 // Renders the project navigation section in the sidebar UI.
 function renderProjectSection(){
@@ -205,6 +206,9 @@ addProjectSubmit.addEventListener('click', (event) => {
 
     // Calls function from import dependency using projects.js export.
     addNewProject(newProjectName); 
+
+    // Saves the myProjects array to update with newest added project in localStorage.
+    newProjectSave();
 
     // Close the window, re-render the sidebar navigation, and reset the form controls.
     addProjectForm.close();
