@@ -4,6 +4,9 @@ import HtmlWebpackPlugin from "html-webpack-plugin";
 
 export default {
   mode: "development",
+  devServer: {
+  port: 8081,
+  },
   entry: "./src/index.js",
   output: {
     filename: "main.js",
