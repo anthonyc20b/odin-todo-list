@@ -89,6 +89,10 @@ function renderMainContent(project){
         const newTaskCard = document.createElement("div");
         newTaskCard.classList.add("new-task-card");
         mainContentContainer.appendChild(newTaskCard);
+        
+        if (project.projectTasks[i].completed === true){
+            newTaskCard.classList.add("status-completed");
+        };
 
         // Section for allowing the user to select a task card and pre-fill their task information to be edited.
         newTaskCard.dataset.id = project.projectTasks[i].id;
@@ -120,6 +124,24 @@ function renderMainContent(project){
             const preFillProject = document.getElementById("project");
             preFillProject.value = foundTask.project;
             console.log(foundTask.project)
+        });
+
+        const newTaskCardCompleteBtn = document.createElement("button");
+        newTaskCardCompleteBtn.textContent = "Complete";
+        newTaskCardCompleteBtn.classList.add("new-task-card-complete-btn");
+        newTaskCardCompleteBtn.dataset.id = project.projectTasks[i].id;
+        newTaskCard.appendChild(newTaskCardCompleteBtn);
+
+        newTaskCardCompleteBtn.addEventListener('click', (event) => {
+            // Stops the event listener from bubbling up to the task card itself and firing its event listener.
+            event.stopPropagation(); 
+
+            const taskId = event.target.dataset.id;
+            const selectedTask = project.projectTasks.find(task => task.id === taskId);
+
+            selectedTask.completed = true;
+
+            renderMainContent(activeProject);
         });
 
         const newTaskCardName = document.createElement("p");
