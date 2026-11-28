@@ -2,7 +2,7 @@
 import { myProjects } from "./project.js";
 
 function newProjectSave(){
-    localStorage.setItem("projectsSave", JSON.stringify(myProjects));
+    localStorage.setItem("projectSave", JSON.stringify(myProjects));
 };
 
 export {newProjectSave};
