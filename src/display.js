@@ -1,17 +1,18 @@
 // Import dependencies from projects.js and tasks.js to properly render each section and card. From storage.js to hold and call data saves.
 import {myProjects, addNewProject, setActiveProject, activeProject, defaultProject, getActiveProject } from "./project.js"
 import { createNewTask } from "./tasks.js"
-import { newProjectSave } from "./storage.js"
+// import { newProjectSave } from "./storage.js"
 
-// Renders the project navigation section in the sidebar UI.
-function renderProjectSection(){
+// Section handles all rendering for the projects information on the page.
+// Renders the navigation buttons for the project section along the side of the page.
+function renderProjectNav(){
     const projectSectionContainer = document.getElementById("project-section-container");
-    projectSectionContainer.replaceChildren();
+    projectSectionContainer.replaceChildren(); // Clear existing content
 
+    //  Creates a button tab, updates the text name, id, then adds an event listener to each button
     for (let i = 0; i < myProjects.length; i++){
         const projectTab = document.createElement("button")
         projectTab.textContent = myProjects[i].name;
-
         projectTab.dataset.id = myProjects[i].id;
 
         // Adds an event listener to each button tab being created. Event listener checks to see once selected then renders that projects contents
@@ -26,8 +27,9 @@ function renderProjectSection(){
     }
 };
 
+// Renders the dynamic project selection list for tasks selection
 // Checks if the only project is default inbox, then resets then updates the myProject's array with the most recent options. Iterates over each, and creates the option for the selection menu.
-function myProjectList(){
+function updateProjectList(){
     if (myProjects.length >= 1){
         projectDropDown.replaceChildren();
 
@@ -40,6 +42,49 @@ function myProjectList(){
     }
 };
 
+
+// Controls the buttons, dialog, and modal window for adding a project. All variables declared up top.
+const addProjectBtn = document.getElementById("add-project-btn");
+const addProjectModal = document.getElementById("add-project-modal");
+const projectForm = document.getElementById("project-form");
+const addProjectSubmit = document.getElementById("form-submit");
+const cancelProjectForm = document.getElementById("form-cancel");
+
+function btnModalOpen(event){
+    addProjectModal.showModal();
+}
+
+function btnModalClose(event){
+    addProjectModal.close();
+    projectForm.reset();
+}
+
+// Event listeners for form controls; Open the form, cancel, and submit the new project.
+addProjectBtn.addEventListener('click', btnModalOpen);
+cancelProjectForm.addEventListener('click', btnModalClose);
+
+addProjectSubmit.addEventListener('click', (event) => {
+    event.preventDefault();
+    const newProjectName = document.getElementById("project-name").value;
+
+    // Calls function from import dependency using projects.js export.
+    addNewProject(newProjectName); 
+
+    // Saves the myProjects array to update with newest added project in localStorage. Will come back to this after refactor.
+    // newProjectSave();
+
+    // Close the window, re-render the sidebar navigation, and reset the form controls.
+    btnModalClose();
+    renderProjectNav();
+});
+
+
+
+
+
+
+
+// Section handles all rendering for the tasks information on the page
 // Declared in global scope so both the newTaskCard event listener and addTaskSubmit listener have access.
 let taskBeingEdited = false;
 let currentTaskId = null;
@@ -74,7 +119,7 @@ function renderMainContent(project){
             myProjects.splice(projectIndex, 1);
 
             // Reset the sidebar
-            renderProjectSection();
+            renderProjectNav();
 
             // Resets the active project state for the logic side
             const resetInbox = myProjects.find(project => project.name === "Inbox");
@@ -100,7 +145,7 @@ function renderMainContent(project){
         newTaskCard.addEventListener('click', (event) => {
 
             // Update the projects list so all projects are correct in dynamic drop down.
-            myProjectList();
+            updateProjectList();
             
             // Updates the task edit status, sets the current task id, and finds that task to match in the task array.
             taskBeingEdited = true;
@@ -182,40 +227,6 @@ function renderMainContent(project){
     };
 };
 
-// Controls the buttons, dialog, and modal window for adding a project.
-const addProjectBtn = document.getElementById("add-project-btn");
-const addProjectForm = document.getElementById("add-project-form");
-const projectCancel = document.getElementById("form-cancel");
-const projectModalForm = document.getElementById("new-form");
-const addProjectSubmit = document.getElementById("form-submit")
-
-function btnModalOpen(event){
-    addProjectForm.showModal();
-}
-addProjectBtn.addEventListener('click', btnModalOpen);
-
-function btnModalClose(event){
-    addProjectForm.close();
-    projectModalForm.reset();
-}
-projectCancel.addEventListener('click', btnModalClose);
-
-addProjectSubmit.addEventListener('click', (event) => {
-    event.preventDefault();
-    const newProjectName = document.getElementById("project-name").value;
-
-    // Calls function from import dependency using projects.js export.
-    addNewProject(newProjectName); 
-
-    // Saves the myProjects array to update with newest added project in localStorage.
-    newProjectSave();
-
-    // Close the window, re-render the sidebar navigation, and reset the form controls.
-    addProjectForm.close();
-    renderProjectSection();
-    projectModalForm.reset();
-});
-
 // Controls the buttons, dialog, and modal window for adding a task.
 const addTaskBtn = document.getElementById("add-task-btn");
 const addTaskForm = document.getElementById("add-task-form");
@@ -225,7 +236,7 @@ const addTaskSubmit = document.getElementById("task-form-submit");
 const projectDropDown = document.getElementById("project");
 
 function taskModalOpen(event){
-    myProjectList();
+    updateProjectList();
     addTaskForm.showModal();
 };
 addTaskBtn.addEventListener('click', taskModalOpen);
@@ -277,4 +288,4 @@ addTaskSubmit.addEventListener('click', (event) => {
     currentTaskId = "";
 });
 
-export {renderProjectSection, renderMainContent};
+export {renderProjectNav, renderMainContent};
