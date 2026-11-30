@@ -1,5 +1,5 @@
 // Import dependencies from projects.js and tasks.js to properly render each section and card. From storage.js to hold and call data saves.
-import {myProjects, addNewProject, setActiveProject, activeProject, defaultProject, getActiveProject } from "./project.js"
+import {myProjects, addNewProject, setActiveProject, activeProject, defaultProject, getActiveProject, handleProjectDeletion, resetInbox } from "./project.js"
 import { createNewTask } from "./tasks.js"
 // import { newProjectSave } from "./storage.js"
 
@@ -79,58 +79,50 @@ addProjectSubmit.addEventListener('click', (event) => {
 });
 
 
-
-
-
-
-
 // Section handles all rendering for the tasks information on the page
 // Declared in global scope so both the newTaskCard event listener and addTaskSubmit listener have access.
 let taskBeingEdited = false;
 let currentTaskId = null;
 
-// Renders the main content section to show all task cards.
-function renderMainContent(project){
-    const mainContentContainer = document.getElementById("main-content-container");
-    mainContentContainer.replaceChildren();
-    
-    // Create the dynamic header section
-    const headerSection = document.createElement("div")
-    headerSection.id = "header-section-container";
-    mainContentContainer.appendChild(headerSection);
+
+// Creates the dynamic project header with project name and delete button
+function renderProjectHeader(project){
+    const headerSection = document.getElementById("header-section-container")
+    // Clear existing content
+    headerSection.replaceChildren();
 
     // Create the dynamic label to show the current selected project
     const projectNameHeader = document.createElement("p");
     projectNameHeader.textContent = project.name;
     headerSection.appendChild(projectNameHeader);
 
-    // Add the delete button for each project, except the default inbox
     if (project.name != "Inbox"){
         const projectDeleteBtn = document.createElement("button")
+        headerSection.appendChild(projectDeleteBtn);
+        
         projectDeleteBtn.textContent = "Delete Project";
         projectDeleteBtn.classList.add("project-delete-btn");
         projectDeleteBtn.dataset.id = project.id;
-        headerSection.appendChild(projectDeleteBtn);
+        
+        // Calls the function to delete the project
+        projectDeleteBtn.addEventListener('click', handleProjectDeletion);
 
-        // Give the project delete button its functionality, reset other display modules, and the projects tasks
+        // Second event listener handles after project deletion reseting the project navigation tabs and main content back to inbox
         projectDeleteBtn.addEventListener('click', (event) => {
-            const projectId = event.target.dataset.id;
-            const projectIndex = myProjects.findIndex(task => task.id === projectId);
-            myProjects.splice(projectIndex, 1);
-
-            // Reset the sidebar
             renderProjectNav();
-
-            // Resets the active project state for the logic side
-            const resetInbox = myProjects.find(project => project.name === "Inbox");
-            setActiveProject(resetInbox);
-
-            // Defaults display to inbox after a project is deleted
-            const inboxDisplay = myProjects.find(project => project.name === "Inbox");
-            renderMainContent(inboxDisplay);
+            renderMainContent(resetInbox);
         });
     }
+};
 
+// Renders the main content section to show dynamic header, task cards, etc.
+function renderMainContent(project){
+    const mainContentContainer = document.getElementById("main-content-container");
+
+    // Creates the dynamic project name header
+    renderProjectHeader(project);
+
+    // Section for creating each new task
     for (let i = 0; i < project.projectTasks.length; i++){
         const newTaskCard = document.createElement("div");
         newTaskCard.classList.add("new-task-card");
