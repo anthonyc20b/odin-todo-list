@@ -20,6 +20,7 @@ function addNewProject(newProjectName){
 };
 
 const resetInbox = myProjects.find(project => project.name === "Inbox");
+
 function handleProjectDeletion(event){
     const projectId = event.target.dataset.id;
     const projectIndex = myProjects.findIndex(task => task.id === projectId);
@@ -39,5 +40,5 @@ function getActiveProject() {
     return activeProject;
 };
 
-// myProjects to display.js to render projects in sidebar, defaultProject exported to index.js for home view, addNewProject exported to display.js for button controls
-export {myProjects, defaultProject, addNewProject, setActiveProject, activeProject, getActiveProject, handleProjectDeletion, resetInbox }; 
+// myProjects to display.js to render projects in sidebar, addNewProject exported to display.js for button controls
+export {myProjects, addNewProject, setActiveProject, activeProject, getActiveProject, handleProjectDeletion, resetInbox }; 
