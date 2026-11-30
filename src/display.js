@@ -1,5 +1,5 @@
 // Import dependencies from projects.js and tasks.js to properly render each section and card. From storage.js to hold and call data saves.
-import {myProjects, addNewProject, setActiveProject, activeProject, defaultProject, getActiveProject, handleProjectDeletion, resetInbox } from "./project.js"
+import {myProjects, addNewProject, setActiveProject, activeProject, getActiveProject, handleProjectDeletion, resetInbox } from "./project.js"
 import { createNewTask } from "./tasks.js"
 // import { newProjectSave } from "./storage.js"
 
@@ -82,8 +82,6 @@ addProjectSubmit.addEventListener('click', (event) => {
 // Section handles all rendering for the tasks information on the page
 // Declared in global scope so both the newTaskCard event listener and addTaskSubmit listener have access.
 let taskBeingEdited = false;
-let currentTaskId = null;
-
 
 // Creates the dynamic project header with project name and delete button
 function renderProjectHeader(project){
@@ -96,6 +94,7 @@ function renderProjectHeader(project){
     projectNameHeader.textContent = project.name;
     headerSection.appendChild(projectNameHeader);
 
+    // If project is not inbox add a delete button
     if (project.name != "Inbox"){
         const projectDeleteBtn = document.createElement("button")
         headerSection.appendChild(projectDeleteBtn);
@@ -115,108 +114,115 @@ function renderProjectHeader(project){
     }
 };
 
+// Renders the task card section
+function renderTaskCard(task, project){
+    const newTaskCard = document.createElement("div");
+    newTaskCard.classList.add("new-task-card");
+
+    // Clear existing content
+    newTaskCard.replaceChildren();
+
+    if (task.completed === true){
+        newTaskCard.classList.add("status-completed");
+    };
+
+    // Assigns the task card created an ID matching the assigned one in the dataset
+    newTaskCard.dataset.id = task.id;
+
+    // Finds the task that was selected
+    const selectedTask = project.projectTasks.find(t => t.id === task.id);
+
+    newTaskCard.addEventListener('click', (event) => {
+        // Prevents triggering if the delete button was clicked inside of the card
+        if (event.target.closest(".new-task-card-delete-btn")) return;
+
+        // Update the projects list so all projects are correct in dynamic drop down.
+        updateProjectList();
+
+        // Updates the task status and sets the current task id
+        taskBeingEdited = true;
+
+        // Opens the task creation modal
+        addTaskForm.showModal();
+
+        // Populate form fields
+        document.getElementById("task-name").value = selectedTask.title;
+        document.getElementById("task-description").value = selectedTask.description;
+        document.getElementById("due-date").value = selectedTask.dueDate;
+        document.getElementById("priority").value = selectedTask.priority;
+        document.getElementById("project").value = selectedTask.project;
+    });
+
+    // Complete button
+    const taskCardCompleteBtn = document.createElement("button");
+    taskCardCompleteBtn.textContent = "Complete";
+    taskCardCompleteBtn.classList.add("new-task-card-complete-btn");
+    taskCardCompleteBtn.dataset.id = task.id
+
+    // Added logic for the complete button, updates the status to be true when selected
+    taskCardCompleteBtn.addEventListener('click', (event) => {
+        // Stops the event listener from bubbling up to the task card itself and firing its event listener.
+        event.stopPropagation(); 
+
+        const selectedTask = project.projectTasks.find(t => t.id === task.id);
+
+        selectedTask.completed = true;
+
+        // Re-render after the state change
+        renderMainContent(activeProject);
+    });
+    
+    // Render display info in the collapsed view of the task in your selected project 
+        const collapseDisplay = [
+            {data: task.title, class: "new-task-card-name"},
+            {data: task.dueDate, class: "new-task-card-due-date"},
+            {data: task.priority, class: "new-task-card-priority"}
+        ];
+
+        for (let i = 0; i < collapseDisplay.length; i++){
+            const newTaskElement = document.createElement("p");
+            newTaskElement.textContent = collapseDisplay[i].data;
+            newTaskElement.classList.add(collapseDisplay[i].class);
+            newTaskCard.appendChild(newTaskElement);
+        }
+
+    // Creates the delete button and adds the logic
+    const taskCardDelBtn = document.createElement("button");
+    newTaskCard.appendChild(taskCardDelBtn);
+
+    taskCardDelBtn.textContent = "Delete";
+    taskCardDelBtn.classList.add("new-task-card-delete-btn");
+
+    // Stores the ID of the created task to its button and adds the button to the task card
+    taskCardDelBtn.dataset.id = task.id;
+
+    // Delete button
+    taskCardDelBtn.addEventListener('click', (event) => {
+        // Stops the event listener from bubbling up to the task card itself and firing its event listener.
+        event.stopPropagation(); 
+        
+        const taskIndex = project.projectTasks.findIndex(t => t.id === task.id);
+        project.projectTasks.splice(taskIndex, 1);
+        renderMainContent(activeProject);
+    });
+
+    return newTaskCard;
+};
+
 // Renders the main content section to show dynamic header, task cards, etc.
 function renderMainContent(project){
     const mainContentContainer = document.getElementById("main-content-container");
 
-    // Creates the dynamic project name header
+    // Renders the dynamic project name header
     renderProjectHeader(project);
 
-    // Section for creating each new task
-    for (let i = 0; i < project.projectTasks.length; i++){
-        const newTaskCard = document.createElement("div");
-        newTaskCard.classList.add("new-task-card");
-        mainContentContainer.appendChild(newTaskCard);
-        
-        if (project.projectTasks[i].completed === true){
-            newTaskCard.classList.add("status-completed");
-        };
+    // Renders the task cards for each project as selected
+    const tasks = project.projectTasks;
 
-        // Section for allowing the user to select a task card and pre-fill their task information to be edited.
-        newTaskCard.dataset.id = project.projectTasks[i].id;
-        newTaskCard.addEventListener('click', (event) => {
-
-            // Update the projects list so all projects are correct in dynamic drop down.
-            updateProjectList();
-            
-            // Updates the task edit status, sets the current task id, and finds that task to match in the task array.
-            taskBeingEdited = true;
-            currentTaskId = event.currentTarget.dataset.id;
-            const foundTask = project.projectTasks.find(task => task.id === currentTaskId);
-
-            // Open the modal form when a task card is clicked.
-            addTaskForm.showModal();
-
-            const preFillName = document.getElementById("task-name");
-            preFillName.value = foundTask.title;
-
-            const preFillDescription = document.getElementById("task-description");
-            preFillDescription.value = foundTask.description;
-
-            const preFillDueDate = document.getElementById("due-date");
-            preFillDueDate.value = foundTask.dueDate;
-
-            const preFillPriority = document.getElementById("priority");
-            preFillPriority.value = foundTask.priority;
-
-            const preFillProject = document.getElementById("project");
-            preFillProject.value = foundTask.project;
-            console.log(foundTask.project)
-        });
-
-        const newTaskCardCompleteBtn = document.createElement("button");
-        newTaskCardCompleteBtn.textContent = "Complete";
-        newTaskCardCompleteBtn.classList.add("new-task-card-complete-btn");
-        newTaskCardCompleteBtn.dataset.id = project.projectTasks[i].id;
-        newTaskCard.appendChild(newTaskCardCompleteBtn);
-
-        newTaskCardCompleteBtn.addEventListener('click', (event) => {
-            // Stops the event listener from bubbling up to the task card itself and firing its event listener.
-            event.stopPropagation(); 
-
-            const taskId = event.target.dataset.id;
-            const selectedTask = project.projectTasks.find(task => task.id === taskId);
-
-            selectedTask.completed = true;
-
-            renderMainContent(activeProject);
-        });
-
-        const newTaskCardName = document.createElement("p");
-        newTaskCardName.textContent = project.projectTasks[i].title;
-        newTaskCardName.classList.add("new-task-card-name");
-        newTaskCard.appendChild(newTaskCardName);
-
-        const newTaskCardDueDate = document.createElement("p");
-        newTaskCardDueDate.textContent = project.projectTasks[i].dueDate;
-        newTaskCardDueDate.classList.add("new-task-card-due-date");
-        newTaskCard.appendChild(newTaskCardDueDate);
-
-        const newTaskCardPriority = document.createElement("p");
-        newTaskCardPriority.textContent = project.projectTasks[i].priority;
-        newTaskCardPriority.classList.add("new-task-card-priority");
-        newTaskCard.appendChild(newTaskCardPriority);
-
-        // Creates the delete button and adds the logic
-        const newTaskCardDelete = document.createElement("button");
-        newTaskCardDelete.textContent = "Delete";
-        newTaskCardDelete.classList.add("new-task-card-delete-btn");
-
-        // Stores the ID of the created task to its button and adds the button to the task card
-        newTaskCardDelete.dataset.id = project.projectTasks[i].id
-        newTaskCard.appendChild(newTaskCardDelete);
-
-        // Give the remove button functionality
-        newTaskCardDelete.addEventListener('click', (event) => {
-            // Stops the event listener from bubbling up to the task card itself and firing its event listener.
-            event.stopPropagation(); 
-            
-            const taskId = event.target.dataset.id;
-            const taskIndex = project.projectTasks.findIndex(task => task.id === taskId);
-            project.projectTasks.splice(taskIndex, 1);
-            renderMainContent(activeProject);
-        });
-    };
+    tasks.forEach(task => {
+        const cardElement = renderTaskCard(task, project);
+        mainContentContainer.appendChild(cardElement);
+    });
 };
 
 // Controls the buttons, dialog, and modal window for adding a task.
@@ -238,6 +244,8 @@ function taskModalClose(event){
     taskModalForm.reset();
 };
 taskCancel.addEventListener('click', taskModalClose);
+
+let currentTaskId = null;
 
 addTaskSubmit.addEventListener('click', (event) => {
     event.preventDefault();
