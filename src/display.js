@@ -264,9 +264,8 @@ addTaskSubmit.addEventListener('click', (event) => {
     }
     
     // Close the window, re-render the sidebar navigation, and reset the form controls.
-    addTaskModal.close();
+    taskModalClose();
     renderMainContent(activeProject);
-    taskForm.reset();
     taskBeingEdited = false;
     currentTaskId = "";
 });
