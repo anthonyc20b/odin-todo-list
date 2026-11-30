@@ -143,7 +143,7 @@ function renderTaskCard(task, project){
         taskBeingEdited = true;
 
         // Opens the task creation modal
-        addTaskForm.showModal();
+        addTaskModal.showModal();
 
         // Pre-populate form fields with tasks information
         document.getElementById("task-name").value = selectedTask.title;
@@ -207,58 +207,26 @@ function renderTaskCard(task, project){
     return newTaskCard;
 };
 
-
-
-
-
-
-
-
-// Renders the main content section to show dynamic header, task cards, etc.
-function renderMainContent(project){
-    const mainContentContainer = document.getElementById("main-content-container");
-
-    mainContentContainer.replaceChildren();
-
-    // Renders the dynamic project name header
-    renderProjectHeader(project);
-
-    // Renders the task cards for each project as selected
-    const tasks = project.projectTasks;
-
-    tasks.forEach(task => {
-        const cardElement = renderTaskCard(task, project);
-        mainContentContainer.appendChild(cardElement);
-    });
-};
-
-
-
-
-
-
-
-
-
 // Controls the buttons, dialog, and modal window for adding a task.
 const addTaskBtn = document.getElementById("add-task-btn");
-const addTaskForm = document.getElementById("add-task-form");
-const taskCancel = document.getElementById("task-form-cancel");
-const taskModalForm = document.getElementById("new-task-form");
+const addTaskModal = document.getElementById("add-task-modal");
+const taskForm = document.getElementById("task-form");
 const addTaskSubmit = document.getElementById("task-form-submit");
+const cancelTaskForm = document.getElementById("task-form-cancel");
 const projectDropDown = document.getElementById("project");
 
 function taskModalOpen(event){
     updateProjectList();
-    addTaskForm.showModal();
+    addTaskModal.showModal();
 };
-addTaskBtn.addEventListener('click', taskModalOpen);
 
 function taskModalClose(event){
-    addTaskForm.close();
-    taskModalForm.reset();
+    addTaskModal.close();
+    taskForm.reset();
 };
-taskCancel.addEventListener('click', taskModalClose);
+
+addTaskBtn.addEventListener('click', taskModalOpen);
+cancelTaskForm.addEventListener('click', taskModalClose);
 
 let currentTaskId = null;
 
@@ -296,11 +264,36 @@ addTaskSubmit.addEventListener('click', (event) => {
     }
     
     // Close the window, re-render the sidebar navigation, and reset the form controls.
-    addTaskForm.close();
+    addTaskModal.close();
     renderMainContent(activeProject);
-    taskModalForm.reset();
+    taskForm.reset();
     taskBeingEdited = false;
     currentTaskId = "";
 });
+
+
+
+
+
+
+
+// Renders the main content section to show dynamic header, task cards, etc.
+function renderMainContent(project){
+    const mainContentContainer = document.getElementById("main-content-container");
+
+    // Clear existing content
+    mainContentContainer.replaceChildren();
+
+    // Renders the dynamic project name header
+    renderProjectHeader(project);
+
+    // Renders the task cards for each project as selected
+    const tasks = project.projectTasks;
+
+    tasks.forEach(task => {
+        const cardElement = renderTaskCard(task, project);
+        mainContentContainer.appendChild(cardElement);
+    });
+};
 
 export {renderProjectNav, renderMainContent};
