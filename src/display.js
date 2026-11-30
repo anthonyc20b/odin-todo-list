@@ -80,9 +80,6 @@ addProjectSubmit.addEventListener('click', (event) => {
 
 
 // Section handles all rendering for the tasks information on the page
-// Declared in global scope so both the newTaskCard event listener and addTaskSubmit listener have access.
-let taskBeingEdited = false;
-
 // Creates the dynamic project header with project name and delete button
 function renderProjectHeader(project){
     const headerSection = document.getElementById("header-section-container")
@@ -114,24 +111,27 @@ function renderProjectHeader(project){
     }
 };
 
+// Declared in global scope so both the newTaskCard event listener and addTaskSubmit listener have access.
+let taskBeingEdited = false;
+
 // Renders the task card section
 function renderTaskCard(task, project){
     const newTaskCard = document.createElement("div");
     newTaskCard.classList.add("new-task-card");
+    newTaskCard.dataset.id = task.id;
 
     // Clear existing content
     newTaskCard.replaceChildren();
 
+    // Updates classList if task status is completed
     if (task.completed === true){
         newTaskCard.classList.add("status-completed");
     };
 
-    // Assigns the task card created an ID matching the assigned one in the dataset
-    newTaskCard.dataset.id = task.id;
-
     // Finds the task that was selected
     const selectedTask = project.projectTasks.find(t => t.id === task.id);
 
+    // Allows user to select and edit a task already created
     newTaskCard.addEventListener('click', (event) => {
         // Prevents triggering if the delete button was clicked inside of the card
         if (event.target.closest(".new-task-card-delete-btn")) return;
@@ -145,7 +145,7 @@ function renderTaskCard(task, project){
         // Opens the task creation modal
         addTaskForm.showModal();
 
-        // Populate form fields
+        // Pre-populate form fields with tasks information
         document.getElementById("task-name").value = selectedTask.title;
         document.getElementById("task-description").value = selectedTask.description;
         document.getElementById("due-date").value = selectedTask.dueDate;
@@ -157,15 +157,15 @@ function renderTaskCard(task, project){
     const taskCardCompleteBtn = document.createElement("button");
     taskCardCompleteBtn.textContent = "Complete";
     taskCardCompleteBtn.classList.add("new-task-card-complete-btn");
+    newTaskCard.appendChild(taskCardCompleteBtn);
     taskCardCompleteBtn.dataset.id = task.id
 
     // Added logic for the complete button, updates the status to be true when selected
     taskCardCompleteBtn.addEventListener('click', (event) => {
-        // Stops the event listener from bubbling up to the task card itself and firing its event listener.
-        event.stopPropagation(); 
+
+        event.stopPropagation(); // Stops from bubbling up
 
         const selectedTask = project.projectTasks.find(t => t.id === task.id);
-
         selectedTask.completed = true;
 
         // Re-render after the state change
@@ -192,9 +192,7 @@ function renderTaskCard(task, project){
 
     taskCardDelBtn.textContent = "Delete";
     taskCardDelBtn.classList.add("new-task-card-delete-btn");
-
-    // Stores the ID of the created task to its button and adds the button to the task card
-    taskCardDelBtn.dataset.id = task.id;
+    taskCardDelBtn.dataset.id = task.id; // Links created task and button
 
     // Delete button
     taskCardDelBtn.addEventListener('click', (event) => {
@@ -209,9 +207,18 @@ function renderTaskCard(task, project){
     return newTaskCard;
 };
 
+
+
+
+
+
+
+
 // Renders the main content section to show dynamic header, task cards, etc.
 function renderMainContent(project){
     const mainContentContainer = document.getElementById("main-content-container");
+
+    mainContentContainer.replaceChildren();
 
     // Renders the dynamic project name header
     renderProjectHeader(project);
@@ -224,6 +231,14 @@ function renderMainContent(project){
         mainContentContainer.appendChild(cardElement);
     });
 };
+
+
+
+
+
+
+
+
 
 // Controls the buttons, dialog, and modal window for adding a task.
 const addTaskBtn = document.getElementById("add-task-btn");
