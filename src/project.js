@@ -45,4 +45,4 @@ function getActiveProject() {
 };
 
 // myProjects to display.js to render projects in sidebar, addNewProject exported to display.js for button controls
-export {myProjects, addNewProject, setActiveProject, activeProject, getActiveProject, handleProjectDeletion, resetInbox }; 
+export {myProjects, addNewProject, setActiveProject, activeProject, getActiveProject, handleProjectDeletion, resetInbox, NewProject }; 
