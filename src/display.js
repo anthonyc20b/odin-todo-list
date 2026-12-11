@@ -1,6 +1,7 @@
 // Import dependencies from projects.js and tasks.js to properly render each section and card. From storage.js to hold and call data saves.
 import {myProjects, addNewProject, setActiveProject, activeProject, handleProjectDeletion, resetInbox } from "./project.js"
 import { saveTask } from "./tasks.js"
+import { saveProjects } from "./storage.js";
 
 // Section handles all rendering for the projects information on the page.
 // Renders the navigation buttons for the project section along the side of the page.
@@ -72,8 +73,8 @@ addProjectSubmit.addEventListener('click', (event) => {
     // Calls function from import dependency using projects.js export.
     addNewProject(newProjectName); 
 
-    // Saves the myProjects array to update with newest added project in localStorage. Will come back to this after refactor.
-    // newProjectSave();
+    // Saves the myProjects array to update with newest added project in localStorage
+    saveProjects();
 
     // Close the window, re-render the sidebar navigation, and reset the form controls.
     btnModalClose();
@@ -105,8 +106,10 @@ function renderProjectHeader(project){
         // Calls the function to delete the project
         projectDeleteBtn.addEventListener('click', handleProjectDeletion);
 
-        // Second event listener handles after project deletion reseting the project navigation tabs and main content back to inbox
+        // Second event listener handles after project deletion reseting the project navigation tabs, main content back to inbox, 
+        // and saving to localStorage
         projectDeleteBtn.addEventListener('click', (event) => {
+            saveProjects();
             renderProjectNav();
             renderMainContent(resetInbox);
         });
