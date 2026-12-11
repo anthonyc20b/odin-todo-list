@@ -1,8 +1,23 @@
 // Imports myProjects so that it can take a snapshot of the current projects when called
-import { myProjects } from "./project.js";
+import { myProjects, NewProject } from "./project.js";
 
-function newProjectSave(){
+// Listens for the page to load and takes the first snapshot to save localStorage and default state
+document.addEventListener('DOMContentLoaded', function() {
+    saveProjects();
+});
+
+function saveProjects(){
     localStorage.setItem("projectSave", JSON.stringify(myProjects));
 };
 
-export {newProjectSave};
+function loadProjects(){
+    const saved = localStorage.getItem("projectSave");
+    if (saved === null) return;
+
+    const parsed = JSON.parse(saved);
+    parsed.forEach((t) => {
+        myProjects.push(new NewProject(t.name, t.projectTasks, t.id))
+    });
+};
+
+export {saveProjects, loadProjects};
