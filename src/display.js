@@ -169,8 +169,9 @@ function renderTaskCard(task, project){
 
         event.stopPropagation(); // Stops from bubbling up
 
-        // Uses the found selected task and updates its complete status
+        // Uses the found selected task and updates its complete status / Saves to localStorage
         selectedTask.completed = true;
+        saveProjects();
 
         // Re-render after the state change
         renderMainContent(activeProject);
@@ -205,6 +206,9 @@ function renderTaskCard(task, project){
         
         const taskIndex = project.projectTasks.findIndex(t => t.id === task.id);
         project.projectTasks.splice(taskIndex, 1);
+
+        // Updates the localStorage save and re-renders the main task view
+        saveProjects();
         renderMainContent(activeProject);
     });
 
@@ -243,7 +247,11 @@ addTaskSubmit.addEventListener('click', (event) => {
         project: document.getElementById("project").value,
     }
 
+    // Calls task.js function to create the task itself or edit an existing task
     saveTask(taskDetails, editingId);
+
+    // Updates the localStorage save with most recent added task or edits made on existing task
+    saveProjects();
     
     // Close the window, reset the form controls, and re-render the sidebar navigation.
     taskModalClose();
