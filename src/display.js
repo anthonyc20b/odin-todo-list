@@ -1,7 +1,6 @@
 // Import dependencies from projects.js and tasks.js to properly render each section and card. From storage.js to hold and call data saves.
-import {myProjects, addNewProject, setActiveProject, activeProject, getActiveProject, handleProjectDeletion, resetInbox } from "./project.js"
-import { createNewTask } from "./tasks.js"
-// import { newProjectSave } from "./storage.js"
+import {myProjects, addNewProject, setActiveProject, activeProject, handleProjectDeletion, resetInbox } from "./project.js"
+import { saveTask } from "./tasks.js"
 
 // Section handles all rendering for the projects information on the page.
 // Renders the navigation buttons for the project section along the side of the page.
@@ -29,16 +28,19 @@ function renderProjectNav(){
 
 // Renders the dynamic project selection list for tasks selection
 // Checks if the only project is default inbox, then resets then updates the myProject's array with the most recent options. Iterates over each, and creates the option for the selection menu.
-function updateProjectList(){
+function updateProjectList(activeProject){
     if (myProjects.length >= 1){
         projectDropDown.replaceChildren();
-
+        
         for(let i = 0; i < myProjects.length; i++){
             const newOption = document.createElement("option");
             newOption.value = myProjects[i].name;
             newOption.textContent = myProjects[i].name;
             projectDropDown.appendChild(newOption);
         }
+
+        // Updates the project list element with the current selected project.
+        document.getElementById("project").value = activeProject.name;
     }
 };
 
@@ -111,8 +113,7 @@ function renderProjectHeader(project){
     }
 };
 
-// Declared in global scope so both the newTaskCard event listener and addTaskSubmit listener have access.
-let taskBeingEdited = false;
+let editingId = null;
 
 // Renders the task card section
 function renderTaskCard(task, project){
@@ -136,11 +137,11 @@ function renderTaskCard(task, project){
         // Prevents triggering if the delete button was clicked inside of the card
         if (event.target.closest(".new-task-card-delete-btn")) return;
 
-        // Update the projects list so all projects are correct in dynamic drop down.
-        updateProjectList();
+        // Sets the task ID being edited for the actual edit logic
+        editingId = selectedTask.id;
 
-        // Updates the task status and sets the current task id
-        taskBeingEdited = true;
+        // Update the projects list so all projects are correct in dynamic drop down.
+        updateProjectList(activeProject);
 
         // Opens the task creation modal
         addTaskModal.showModal();
@@ -150,7 +151,7 @@ function renderTaskCard(task, project){
         document.getElementById("task-description").value = selectedTask.description;
         document.getElementById("due-date").value = selectedTask.dueDate;
         document.getElementById("priority").value = selectedTask.priority;
-        document.getElementById("project").value = selectedTask.project;
+        document.getElementById("project").value = activeProject.name;
     });
 
     // Complete button
@@ -165,7 +166,7 @@ function renderTaskCard(task, project){
 
         event.stopPropagation(); // Stops from bubbling up
 
-        const selectedTask = project.projectTasks.find(t => t.id === task.id);
+        // Uses the found selected task and updates its complete status
         selectedTask.completed = true;
 
         // Re-render after the state change
@@ -216,7 +217,7 @@ const cancelTaskForm = document.getElementById("task-form-cancel");
 const projectDropDown = document.getElementById("project");
 
 function taskModalOpen(event){
-    updateProjectList();
+    updateProjectList(activeProject);
     addTaskModal.showModal();
 };
 
@@ -228,53 +229,24 @@ function taskModalClose(event){
 addTaskBtn.addEventListener('click', taskModalOpen);
 cancelTaskForm.addEventListener('click', taskModalClose);
 
-let currentTaskId = null;
-
 addTaskSubmit.addEventListener('click', (event) => {
     event.preventDefault();
-    
-    if (taskBeingEdited === true){
-        const foundTask = getActiveProject().projectTasks.find(task => task.id === currentTaskId);
 
-        foundTask.title = document.getElementById("task-name").value;
-        foundTask.description = document.getElementById("task-description").value;
-        foundTask.dueDate = document.getElementById("due-date").value;
-        foundTask.priority = document.getElementById("priority").value;
-        foundTask.project = document.getElementById("project").value;
-
-        // Find the index of the current task, splice it to remove it, push it into the selected new project.
-        const foundTaskIndex = getActiveProject().projectTasks.findIndex(task => task.id === currentTaskId);
-        getActiveProject().projectTasks.splice(foundTaskIndex, 1);
-
-        const newProjectSelection = myProjects.find(project => project.name === foundTask.project);
-        newProjectSelection.projectTasks.push(foundTask);
-
-    } else if (taskBeingEdited === false){
-
-        const newTaskName = document.getElementById("task-name").value;
-        const newTaskDescript = document.getElementById("task-description").value;
-        const newTaskDueDate = document.getElementById("due-date").value;
-        const newTaskPriority = document.getElementById("priority").value;
-
-        const projectDropDownSelect = document.getElementById("project").value;
-
-        const newTaskProject = myProjects.find(project => project.name === projectDropDownSelect);
-
-        createNewTask(newTaskName, newTaskDescript, newTaskDueDate, newTaskPriority, newTaskProject);
+    const taskDetails = {
+        title: document.getElementById("task-name").value,
+        description: document.getElementById("task-description").value,
+        dueDate: document.getElementById("due-date").value,
+        priority: document.getElementById("priority").value,
+        project: document.getElementById("project").value,
     }
+
+    saveTask(taskDetails, editingId);
     
-    // Close the window, re-render the sidebar navigation, and reset the form controls.
+    // Close the window, reset the form controls, and re-render the sidebar navigation.
     taskModalClose();
     renderMainContent(activeProject);
-    taskBeingEdited = false;
-    currentTaskId = "";
+    editingId = null;
 });
-
-
-
-
-
-
 
 // Renders the main content section to show dynamic header, task cards, etc.
 function renderMainContent(project){

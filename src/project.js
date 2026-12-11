@@ -8,7 +8,7 @@ class NewProject {
     };
 };
 
-function defaultProject(){
+function defaultProject(){ // Rename default project to inbox create, adjust project names
     const defaultInbox = new NewProject("Inbox");
     myProjects.push(defaultInbox);
 };
