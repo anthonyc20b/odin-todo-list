@@ -22,20 +22,26 @@ function saveTask(taskDetails, editingId){
         taskProjectSelection.projectTasks.push(addedTask);
         return;
     }
+    // First find the task card that was selected to be edited
     const selectedTask = getActiveProject().projectTasks.find(t => t.id === editingId);
 
+    // Update the values after editing. Un-edited values stay the same, edited get updated
     selectedTask.title = taskDetails.title;
     selectedTask.description = taskDetails.description;
     selectedTask.dueDate = taskDetails.dueDate;
     selectedTask.priority = taskDetails.priority;
 
-    // If there has been a new project selected during editing, updates the project and moves the task.
+    // If there has been a new project selected during editing, updates the project and moves the task
     if (selectedTask.project.name !== taskDetails.project){
-        const oldProject = getActiveProject().projectTasks.find(t => t.id === editingId).project;
 
+        // Find the current location fo the task being edited, find the final desitination of the task being edited
+        const oldProject = getActiveProject().projectTasks.find(t => t.id === editingId).project;
         const newProjectSelection = myProjects.find(project => project.name === taskDetails.project);
 
+        // Confirm that the projects are not the same
         if (oldProject !== newProjectSelection){
+
+            // Find the index to remove and remove it
             const oldTasks = oldProject.projectTasks;
             const indexToRemove = oldTasks.findIndex(t => t.id === editingId);
             
@@ -44,6 +50,7 @@ function saveTask(taskDetails, editingId){
             }
         };
 
+        // Update the selected task with its new project and move the task to the correct updated project
         selectedTask.project = newProjectSelection;
         newProjectSelection.projectTasks.push(selectedTask);
     };
