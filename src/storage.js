@@ -2,9 +2,16 @@
 import { myProjects, NewProject } from "./project.js";
 
 // Listens for the page to load and takes the first snapshot to save localStorage and default state
-document.addEventListener('DOMContentLoaded', function() {
-    saveProjects();
-});
+
+function inboxPageLoadSave(){
+    if (localStorage.getItem("projectSave") === null){
+        console.log("Saving inbox!")
+        saveProjects();
+    } else {
+        console.log("Project already saved")
+    }
+}
+document.addEventListener('DOMContentLoaded', inboxPageLoadSave);
 
 function saveProjects(){
     localStorage.setItem("projectSave", JSON.stringify(myProjects));
