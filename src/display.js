@@ -1,5 +1,5 @@
 // Import dependencies from projects.js and tasks.js to properly render each section and card. From storage.js to hold and call data saves.
-import {myProjects, addNewProject, setActiveProject, activeProject, handleProjectDeletion, resetInbox } from "./project.js"
+import {myProjects, addNewProject, setActiveProject, activeProject, handleProjectDeletion, defaultInboxView } from "./project.js"
 import { saveTask } from "./tasks.js"
 import { saveProjects } from "./storage.js";
 
@@ -111,7 +111,7 @@ function renderProjectHeader(project){
         projectDeleteBtn.addEventListener('click', (event) => {
             saveProjects();
             renderProjectNav();
-            renderMainContent(resetInbox);
+            renderMainContent(defaultInboxView());
         });
     }
 };
