@@ -1,29 +1,26 @@
 // Imports myProjects so that it can take a snapshot of the current projects when called
 import { myProjects, NewProject } from "./project.js";
 
-// Listens for the page to load and takes the first snapshot to save localStorage and default state
-
-function inboxPageLoadSave(){
-    if (localStorage.getItem("projectSave") === null){
-        console.log("Saving inbox!")
-        saveProjects();
-    } else {
-        console.log("Project already saved")
-    }
-}
-document.addEventListener('DOMContentLoaded', inboxPageLoadSave);
-
+// Function takes myProjects array and saves it including all of the tasks that were inside, called on each save update point
 function saveProjects(){
     localStorage.setItem("projectSave", JSON.stringify(myProjects));
 };
 
+// Runs once on page load to get user data
 function loadProjects(){
+    // Takes saved data and stores it, confirms it is not empty before running
     const saved = localStorage.getItem("projectSave");
     if (saved === null) return;
 
+    // Parses saved data, returns it back to original data types
     const parsed = JSON.parse(saved);
+
+    // Iterates over each saved item and creates the new project rewriting the name, re-assigning the tasks and ID values, and pushing back into the array
     parsed.forEach((t) => {
-        myProjects.push(new NewProject(t.name, t.projectTasks, t.id))
+        const project = new NewProject(t.name);
+        project.projectTasks = t.projectTasks;
+        project.id = t.id;
+        myProjects.push(project)
     });
 };
 
