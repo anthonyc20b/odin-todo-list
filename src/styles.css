@@ -15,6 +15,7 @@ body {
     margin: 0px;
 }
 
+/* Styling for the navigation section sidebar */
 #sidebar-navigation-container{
     display: grid;
     grid-template-rows: 1fr 5fr;
@@ -63,6 +64,7 @@ body {
     background-color: var(--button-hover-color);
 }
 
+/* Styling for dynamic section (Header and Task Layout) */
 #dynamic-section-container{
     display: grid;
     grid-template-rows: 50px 1fr;
@@ -76,7 +78,7 @@ body {
 }
 
 /* Styling for the dynamic header title */
-#header-section-container, p{
+#header-section-container > p{
     margin: 0px;
     padding-left: 5px;
     padding-top: 5px;
