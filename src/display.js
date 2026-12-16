@@ -231,10 +231,24 @@ function taskModalOpen(event){
 function taskModalClose(event){
     addTaskModal.close();
     taskForm.reset();
+    editingId = null
 };
 
 addTaskBtn.addEventListener('click', taskModalOpen);
 cancelTaskForm.addEventListener('click', taskModalClose);
+
+// Listens for the escape key, prevent's the default behavior. Resets both modals
+document.addEventListener('keydown', (event) => {
+    if (event.key === "Escape"){
+        event.preventDefault();
+
+        // Run close and reset logic for the project add modal
+        btnModalClose();
+        // Run close and reset logic for the task add modal
+        taskModalClose();
+        // Reset the task id 
+    }
+});
 
 addTaskSubmit.addEventListener('click', (event) => {
     event.preventDefault();
