@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App</title>
+<script defer src="main.js"></script></head>
+<body>
+    <div id="sidebar-navigation-container">
+        <nav id="main-section-navigation">
+            <button id="add-task-btn">Add Task</button>
+            <button id="add-project-btn">Add Project</button>
+
+            <dialog id="add-task-modal">
+                <form action="" method="post" id="task-form">
+                    <input type="text" name="task-name" placeholder="Task Name" autocomplete="none" id="task-name" required>
+                    <input type="text" name="task-description" placeholder="Description" autocomplete="none" id="task-description" required>
+
+                    <label for="due-date">Date</label>
+                    <input type="date" name="due-date" id="due-date" required>
+
+                    <label for="priority">Priority</label>
+                    <select name="priority" id="priority">
+                        <option value="p1">P1</option>
+                        <option value="p2">P2</option>
+                        <option value="p3">P3</option>
+                        <option value="p4">P4</option>
+                    </select>
+
+                    <label for="project">Project</label>
+                    <select name="project" id="project">
+                        <option value="Inbox" selected>Inbox</option>
+                    </select>
+
+                    <button type="submit" id="task-form-submit">Add</button>
+                    <button type="button" id="task-form-cancel">Cancel</button>
+                </form>
+            </dialog>
+        </nav>
+            <dialog id="add-project-modal">
+                <form action="" method="post" id="project-form">
+                    <input type="text" name="project-name" placeholder="New Project" autocomplete="none" id="project-name" required>
+
+                    <button type="submit" id="form-submit">Add</button>
+                    <button type="button" id="form-cancel">Cancel</button>
+                </form>
+            </dialog>
+
+        <div id="project-section-container">
+        </div>
+    </div>
+    
+    <div id="dynamic-section-container">
+            <div id="header-section-container">
+        </div>
+        
+            <div id="main-content-container">
+        </div>
+    </div>
+</body>
+</html>
