@@ -1,2 +1,4 @@
 node_modules
 dist
+# Used to keep notes during project, still refining our process, no AI code used on this project
+PLAN.md 
