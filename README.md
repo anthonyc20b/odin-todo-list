@@ -4,8 +4,8 @@ A todo list app with projects and tasks, built as a practice project for The Odi
 
 - **Live demo:** [https://anthonyc20b.github.io/odin-todo-list/](https://anthonyc20b.github.io/odin-todo-list/)
 - **Screenshots:**
-(e.g. ![Todo list](./images/main-view.png))
-(e.g. ![Task modal](./images/task-add.png))
+![Todo list](./images/main-view.png)
+![Task modal](./images/task-add.png)
 
 ## Features
 
