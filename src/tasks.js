@@ -1,4 +1,4 @@
-// Imported from projects.js to be able to add tasks to each project and to store the activeProject to add new tasks to
+// Imports so we can update projects and add tasks to the right project view
 import { activeProject, getActiveProject, myProjects } from "./project.js";
 
 // Class constructor to create starting point for each new task
