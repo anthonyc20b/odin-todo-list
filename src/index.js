@@ -14,5 +14,4 @@ setActiveProject(defaultInboxView());
 renderProjectNav();
 
 // Called on page load, creates the main task section in the middle and sets the default view to Inbox
-// Use once saved is confirmed working appropriately loadProjects();
 renderMainContent(defaultInboxView());
