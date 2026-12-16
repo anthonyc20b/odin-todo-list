@@ -9,16 +9,14 @@
     <div id="sidebar-navigation-container">
         <nav id="main-section-navigation">
             <button id="add-task-btn">Add Task</button>
+            <button id="add-project-btn">Add Project</button>
 
             <dialog id="add-task-modal">
                 <form action="" method="post" id="task-form">
-                    <label for="task-name">Task Name</label>
-                    <input type="text" name="task-name" id="task-name" required>
+                    <input type="text" name="task-name" placeholder="Task Name" autocomplete="none" id="task-name" required>
+                    <input type="text" name="task-description" placeholder="Description" autocomplete="none" id="task-description" required>
 
-                    <label for="task-description">Task Description</label>
-                    <input type="text" name="task-description" id="task-description" required>
-
-                    <label for="due-date">Due Date</label>
+                    <label for="due-date">Date</label>
                     <input type="date" name="due-date" id="due-date" required>
 
                     <label for="priority">Priority</label>
@@ -39,30 +37,25 @@
                 </form>
             </dialog>
         </nav>
-        
-        <nav id="project-section-navigation">
-            <button id="add-project-btn">Add Project</button>
-
             <dialog id="add-project-modal">
                 <form action="" method="post" id="project-form">
-                    <label for="project-name">Project Name</label>
-                    <input type="text" name="project-name" id="project-name" required>
+                    <input type="text" name="project-name" placeholder="New Project" autocomplete="none" id="project-name" required>
 
                     <button type="submit" id="form-submit">Add</button>
                     <button type="button" id="form-cancel">Cancel</button>
                 </form>
             </dialog>
-        </nav>
 
         <div id="project-section-container">
-
         </div>
     </div>
     
-    <div id="header-section-container">
-    </div>
-    
-    <div id="main-content-container">
+    <div id="dynamic-section-container">
+            <div id="header-section-container">
+        </div>
+        
+            <div id="main-content-container">
+        </div>
     </div>
 </body>
 </html>
